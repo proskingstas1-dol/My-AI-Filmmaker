@@ -169,7 +169,57 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:30px 10px}
 .welcome-hidden{
   display:none !important;
 }
+/* PROJECT TYPE SELECTION SCREEN */
 
+.project-selection-content{
+  width:100%;
+  max-width:460px;
+  max-height:85vh;
+  overflow-y:auto;
+}
+
+.project-selection-content h1{
+  margin-bottom:10px;
+}
+
+.project-selection-intro{
+  color:#b8c0d5;
+  font-size:14px;
+  line-height:1.6;
+  margin-bottom:22px;
+}
+
+.project-choice{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  width:100%;
+  padding:16px;
+  margin:10px 0;
+  text-align:left;
+  border:1px solid #394365;
+  border-radius:15px;
+  background:#171f38;
+  color:#fff;
+  cursor:pointer;
+}
+
+.project-choice-icon{
+  font-size:30px;
+}
+
+.project-choice strong{
+  display:block;
+  font-size:15px;
+  margin-bottom:4px;
+}
+
+.project-choice small{
+  display:block;
+  color:#b8c0d5;
+  font-size:12px;
+  line-height:1.5;
+  }
 </style>
 </head>
 <body>
@@ -200,7 +250,56 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:30px 10px}
 
   </div>
 </div>
+<!-- PROJECT TYPE SELECTION SCREEN -->
 
+<div id="projectTypeScreen" class="welcome-screen welcome-hidden">
+
+  <div class="project-selection-content">
+
+    <div class="welcome-logo">🎬</div>
+
+    <h1>What Are We Creating?</h1>
+
+    <p class="project-selection-intro">
+      Choose your filmmaking project type.
+      Your studio will prepare the right workspace.
+    </p>
+
+    <button type="button" class="project-choice" data-project-type="short-film">
+      <span class="project-choice-icon">🎬</span>
+      <span>
+        <strong>Short Film</strong>
+        <small>Create a short film with a focused workflow.</small>
+      </span>
+    </button>
+
+    <button type="button" class="project-choice" data-project-type="long-film">
+      <span class="project-choice-icon">🎥</span>
+      <span>
+        <strong>Medium & Long Film</strong>
+        <small>Develop a larger film with a detailed production process.</small>
+      </span>
+    </button>
+
+    <button type="button" class="project-choice" data-project-type="series">
+      <span class="project-choice-icon">📺</span>
+      <span>
+        <strong>Series</strong>
+        <small>Develop a series with multiple episodes.</small>
+      </span>
+    </button>
+
+    <button type="button" class="project-choice" data-project-type="adaptation">
+      <span class="project-choice-icon">📖</span>
+      <span>
+        <strong>Adapt an Existing Story</strong>
+        <small>Turn an existing story into a film or series.</small>
+      </span>
+    </button>
+
+  </div>
+
+</div>
 <header><h1>🎬 My AI Filmmaker</h1><div class="sub">Your private mobile movie-planning studio • works offline</div></header>
 <nav id="nav">
 <button class="active" data-tab="dashboard">Home</button><button data-tab="story">Story</button><button data-tab="characters">Characters</button><button data-tab="scenes">Scenes</button><button data-tab="prompts">Prompts</button><button data-tab="assets">Assets</button><button data-tab="project">Project</button><button data-tab="director">🧠 AI Director</button><button data-tab="shotDirector">🎥 Shot Director</button><button data-tab="creationStudio">🎨 Creation Studio</button>
