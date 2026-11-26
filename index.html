@@ -104,9 +104,102 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:30px 10px}
 #aiModelSwitchOverlay[hidden] {
   display: none !important;
 }
+  
+/* MY AI FILMMAKER — OPENING SPLASH SCREEN */
+.welcome-screen{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:
+    radial-gradient(circle at 50% 35%,#292052 0%,#11182e 48%,#080d19 100%);
+  text-align:center;
+}
+
+.welcome-content{
+  width:100%;
+  max-width:440px;
+}
+
+.welcome-logo{
+  width:88px;
+  height:88px;
+  margin:0 auto 25px;
+  display:grid;
+  place-items:center;
+  border:1px solid #8975ff;
+  border-radius:25px;
+  background:#201b42;
+  font-size:43px;
+  box-shadow:0 0 45px #7c5cff44;
+}
+
+.welcome-screen h1{
+  font-size:30px;
+  line-height:1.2;
+  margin-bottom:12px;
+  letter-spacing:1px;
+}
+
+.welcome-screen p{
+  color:#b8c0d5;
+  font-size:14px;
+  line-height:1.7;
+  margin:12px 0 30px;
+}
+
+.welcome-screen .primary{
+  width:100%;
+  padding:15px;
+  font-size:15px;
+  cursor:pointer;
+}
+
+.welcome-tagline{
+  color:#a995ff;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:3px;
+  margin-top:24px;
+}
+
+.welcome-hidden{
+  display:none !important;
+}
+
 </style>
 </head>
 <body>
+
+<div id="welcomeScreen" class="welcome-screen">
+  <div class="welcome-content">
+
+    <div class="welcome-logo">🎬</div>
+
+    <h1>MY AI FILMMAKER</h1>
+
+    <p>
+      Your creative vision.<br>
+      Your stories. Your direction.<br>
+      Your films.
+    </p>
+
+    <button
+      class="primary"
+      onclick="document.getElementById('welcomeScreen').classList.add('welcome-hidden')"
+    >
+      Enter Your Studio →
+    </button>
+
+    <div class="welcome-tagline">
+      IMAGINE • CREATE • DIRECT
+    </div>
+
+  </div>
+</div>
 
 <header><h1>🎬 My AI Filmmaker</h1><div class="sub">Your private mobile movie-planning studio • works offline</div></header>
 <nav id="nav">
