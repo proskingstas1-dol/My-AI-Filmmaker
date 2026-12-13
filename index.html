@@ -509,6 +509,12 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:30px 10px}
 <main>
 
 <section id="dashboard" class="panel active">
+<div class="card" id="projectTypeBanner">
+  <h2 id="projectTypeTitle">🎬 General Filmmaking Project</h2>
+  <p class="small" id="projectTypeDescription">
+    Your filmmaking workspace is ready.
+  </p>
+</div>  
 <div class="card"><h2>Start your film</h2>
 <label>Movie title</label><input id="title" placeholder="e.g. The Last Desk">
 <label>One-line idea</label><textarea id="idea" placeholder="Describe your movie idea..."></textarea>
@@ -2059,7 +2065,39 @@ function sendDirectorToV1(){
  if(!p.idea){toast('Build a film first');return}
  save();toast('Film sent to your filmmaking workspace');setTimeout(()=>openTab('story'),500)
 }
+function renderProjectTypeBanner(){
 
+  const projectTypes = {
+    'short-film': {
+      title: '🎬 Short Film Workspace',
+      description: 'A focused workflow for developing and producing short films.'
+    },
+
+    'long-film': {
+      title: '🎥 Medium & Long Film Workspace',
+      description: 'A detailed workflow for developing larger films.'
+    },
+
+    'series': {
+      title: '📺 Series Workspace',
+      description: 'A dedicated space for developing series and managing episodes.'
+    },
+
+    'adaptation': {
+      title: '📖 Story Adaptation Workspace',
+      description: 'Develop an existing story into a film or series.'
+    }
+  };
+
+  const selected = projectTypes[p.projectType] || {
+    title: '🎬 General Filmmaking Project',
+    description: 'Your filmmaking workspace is ready.'
+  };
+
+  $('projectTypeTitle').textContent = selected.title;
+  $('projectTypeDescription').textContent = selected.description;
+
+  }
 function load(){
  p.characters=Array.isArray(p.characters)?p.characters:[];
  p.scenes=Array.isArray(p.scenes)?p.scenes:[];
