@@ -239,7 +239,7 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:30px 10px}
 
     <button
       class="primary"
-      onclick="document.getElementById('welcomeScreen').classList.add('welcome-hidden')"
+    
     >
       Enter Your Studio →
     </button>
@@ -1221,6 +1221,54 @@ function projectLibraryNew(){
   toast('New project started');
 
 }
+  /* PROJECT TYPE SELECTION — CONNECT TO PROJECT LIBRARY */
+
+function startNewProjectByType(type){
+
+  const allowedTypes = [
+    'short-film',
+    'long-film',
+    'series',
+    'adaptation'
+  ];
+
+  if(!allowedTypes.includes(type)){
+    toast('Please choose a valid project type');
+    return;
+  }
+
+  projectLibraryNew();
+
+  p.projectType = type;
+
+  save();
+
+  document
+    .getElementById('projectTypeScreen')
+    .classList.add('welcome-hidden');
+
+  const projectNames = {
+    'short-film':'Short Film',
+    'long-film':'Medium & Long Film',
+    'series':'Series',
+    'adaptation':'Story Adaptation'
+  };
+
+  toast(projectNames[type] + ' project started');
+
+}
+
+/* CONNECT ALL FOUR PROJECT CHOICES */
+
+document.querySelectorAll('.project-choice').forEach(button => {
+
+  button.addEventListener('click', () => {
+
+    startNewProjectByType(button.dataset.projectType);
+
+  });
+
+});
 const $=id=>document.getElementById(id);
 
 function save(){localStorage.setItem(K,JSON.stringify(p))}
