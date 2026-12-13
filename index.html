@@ -1450,7 +1450,11 @@ function startNewProjectByType(type){
   p.projectType = type;
 
   save();
+p.projectType = type;
 
+save();
+
+renderProjectTypeBanner();
   document
     .getElementById('projectTypeScreen')
     .classList.add('welcome-hidden');
@@ -2108,6 +2112,7 @@ function load(){
  ['logline','beginning','middle','climax','ending','screenplay'].forEach(k=>$(k).value=s[k]||'');
  renderCharacters();renderScenes();renderAssets();refreshScenes();renderDirectorBible();
  $('directorIdea').value=p.idea||''
+  renderProjectTypeBanner();
 }
 
 load();
