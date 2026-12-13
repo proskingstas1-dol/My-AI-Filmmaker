@@ -404,10 +404,106 @@ footer{color:var(--muted);font-size:11px;text-align:center;padding:30px 10px}
   </div>
 
 </div>
-<header><h1>🎬 My AI Filmmaker</h1><div class="sub">Your private mobile movie-planning studio • works offline</div></header>
-<nav id="nav">
-<button class="active" data-tab="dashboard">Home</button><button data-tab="story">Story</button><button data-tab="characters">Characters</button><button data-tab="scenes">Scenes</button><button data-tab="prompts">Prompts</button><button data-tab="assets">Assets</button><button data-tab="project">Project</button><button data-tab="director">🧠 AI Director</button><button data-tab="shotDirector">🎥 Shot Director</button><button data-tab="creationStudio">🎨 Creation Studio</button>
-</nav>
+<header class="app-header">
+  <div>
+    <h1>🎬 My AI Filmmaker</h1>
+    <div class="sub">
+      Your private mobile movie-planning studio • works offline
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="menu-open-button"
+    aria-label="Open navigation menu"
+    onclick="document.getElementById('studioMenuOverlay').classList.add('open')"
+  >
+    ☰
+  </button>
+</header>
+
+<!-- RIGHT-SIDE NAVIGATION MENU -->
+
+<div
+  id="studioMenuOverlay"
+  class="studio-menu-overlay"
+  onclick="if(event.target===this)this.classList.remove('open')"
+>
+  <aside
+    class="studio-menu-panel"
+    onclick="event.stopPropagation()"
+  >
+
+    <div class="studio-menu-heading">
+      <h2>🎬 Studio Menu</h2>
+
+      <button
+        type="button"
+        class="studio-menu-close"
+        aria-label="Close menu"
+        onclick="document.getElementById('studioMenuOverlay').classList.remove('open')"
+      >
+        ×
+      </button>
+    </div>
+
+    <button class="studio-menu-item"
+      onclick="openTab('dashboard');document.getElementById('studioMenuOverlay').classList.remove('open')">
+      🏠 Home
+    </button>
+
+    <button class="studio-menu-item"
+      onclick="openTab('story');document.getElementById('studioMenuOverlay').classList.remove('open')">
+      ✍️ Story & Screenplay
+    </button>
+
+    <button class="studio-menu-item"
+      onclick="openTab('characters');document.getElementById('studioMenuOverlay').classList.remove('open')">
+      👤 Characters
+    </button>
+
+    <button class="studio-menu-item"
+      onclick="openTab('scenes');document.getElementById('studioMenuOverlay').classList.remove('open')">
+      🎞️ Scenes
+    </button>
+
+    <button class="studio-menu-item"
+      onclick="openTab('shotDirector');document.getElementById('studioMenuOverlay').classList.remove('open')">
+      🎥 Shot Director
+    </button>
+
+    <button class="studio-menu-item"
+      onclick="openTab('prompts');document.getElementById('studioMenuOverlay').classList.remove('open')">
+      🤖 Prompt Builder
+    </button>
+
+    <button class="studio-menu-item"
+      onclick="openTab('assets');document.getElementById('studioMenuOverlay').classList.remove('open')">
+      📦 Assets
+    </button>
+
+    <button class="studio-menu-item"
+      onclick="openTab('project');document.getElementById('studioMenuOverlay').classList.remove('open')">
+      📁 Projects
+    </button>
+
+    <button class="studio-menu-item"
+      onclick="openTab('director');document.getElementById('studioMenuOverlay').classList.remove('open')">
+      🧠 AI Director
+    </button>
+
+    <button class="studio-menu-item"
+      onclick="openTab('creationStudio');document.getElementById('studioMenuOverlay').classList.remove('open')">
+      🎨 Creation Studio
+    </button>
+
+    <button class="studio-menu-item"
+      onclick="openTab('creationManager');document.getElementById('studioMenuOverlay').classList.remove('open')">
+      🗂️ Manage Creations
+    </button>
+
+  </aside>
+</div>
 <main>
 
 <section id="dashboard" class="panel active">
